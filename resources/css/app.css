@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/** Scan TSX/Blade even when pages load as separate Vite entries (Inertia). */
+@source '../js';
+@source '../views';
+
+/**
+ * Initiative — growth, participation, collective action.
+ * Primary: forest / emerald green; neutrals lean cool-sage for readability.
+ */
+
+:root {
+    --radius: 0.625rem;
+
+    --background: 150 20% 98%;
+    --foreground: 160 28% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 28% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 28% 12%;
+
+    --primary: 152 58% 36%;
+    --primary-foreground: 144 100% 98%;
+
+    --secondary: 152 28% 92%;
+    --secondary-foreground: 160 32% 18%;
+
+    --muted: 150 18% 94%;
+    --muted-foreground: 160 12% 38%;
+
+    --accent: 148 38% 91%;
+    --accent-foreground: 160 32% 16%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 150 16% 88%;
+    --input: 150 16% 88%;
+    --ring: 152 58% 38%;
+
+    --chart-1: 152 58% 36%;
+    --chart-2: 160 42% 42%;
+    --chart-3: 142 48% 48%;
+    --chart-4: 168 36% 40%;
+    --chart-5: 95 45% 42%;
+
+    --sidebar: 152 22% 96%;
+    --sidebar-foreground: 160 28% 14%;
+    --sidebar-primary: 152 58% 36%;
+    --sidebar-primary-foreground: 144 100% 98%;
+    --sidebar-accent: 152 32% 90%;
+    --sidebar-accent-foreground: 160 30% 16%;
+    --sidebar-border: 150 18% 86%;
+    --sidebar-ring: 152 58% 38%;
+
+    /* Initiative-specific accents (full colors for arbitrary utilities) */
+    --initiative: 152 58% 36%;
+    --initiative-muted: 160 14% 42%;
+    --initiative-surface: 148 32% 93%;
+    --initiative-highlight: 95 42% 44%;
+}
+
+.dark {
+    --background: 160 24% 8%;
+    --foreground: 144 12% 96%;
+
+    --card: 160 22% 10%;
+    --card-foreground: 144 12% 96%;
+
+    --popover: 160 22% 10%;
+    --popover-foreground: 144 12% 96%;
+
+    --primary: 152 50% 48%;
+    --primary-foreground: 160 24% 8%;
+
+    --secondary: 160 18% 16%;
+    --secondary-foreground: 144 12% 94%;
+
+    --muted: 160 16% 15%;
+    --muted-foreground: 150 12% 64%;
+
+    --accent: 160 18% 18%;
+    --accent-foreground: 144 12% 94%;
+
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 160 14% 20%;
+    --input: 160 14% 20%;
+    --ring: 152 50% 50%;
+
+    --chart-1: 152 50% 52%;
+    --chart-2: 160 38% 55%;
+    --chart-3: 142 45% 52%;
+    --chart-4: 168 32% 50%;
+    --chart-5: 95 40% 50%;
+
+    --sidebar: 160 22% 9%;
+    --sidebar-foreground: 144 10% 94%;
+    --sidebar-primary: 152 50% 48%;
+    --sidebar-primary-foreground: 160 24% 8%;
+    --sidebar-accent: 160 18% 14%;
+    --sidebar-accent-foreground: 144 10% 92%;
+    --sidebar-border: 160 14% 18%;
+    --sidebar-ring: 152 50% 50%;
+
+    --initiative: 152 50% 48%;
+    --initiative-muted: 150 10% 68%;
+    --initiative-surface: 160 18% 14%;
+    --initiative-highlight: 95 38% 52%;
+}
+
+@theme inline {
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+    --color-card: hsl(var(--card));
+    --color-card-foreground: hsl(var(--card-foreground));
+    --color-popover: hsl(var(--popover));
+    --color-popover-foreground: hsl(var(--popover-foreground));
+    --color-primary: hsl(var(--primary));
+    --color-primary-foreground: hsl(var(--primary-foreground));
+    --color-secondary: hsl(var(--secondary));
+    --color-secondary-foreground: hsl(var(--secondary-foreground));
+    --color-muted: hsl(var(--muted));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+    --color-accent: hsl(var(--accent));
+    --color-accent-foreground: hsl(var(--accent-foreground));
+    --color-destructive: hsl(var(--destructive));
+    --color-destructive-foreground: hsl(var(--destructive-foreground));
+    --color-border: hsl(var(--border));
+    --color-input: hsl(var(--input));
+    --color-ring: hsl(var(--ring));
+    --color-chart-1: hsl(var(--chart-1));
+    --color-chart-2: hsl(var(--chart-2));
+    --color-chart-3: hsl(var(--chart-3));
+    --color-chart-4: hsl(var(--chart-4));
+    --color-chart-5: hsl(var(--chart-5));
+    --color-sidebar: hsl(var(--sidebar));
+    --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+    --color-sidebar-primary: hsl(var(--sidebar-primary));
+    --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+    --color-sidebar-accent: hsl(var(--sidebar-accent));
+    --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+    --color-sidebar-border: hsl(var(--sidebar-border));
+    --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+    --color-initiative: hsl(var(--initiative));
+    --color-initiative-muted: hsl(var(--initiative-muted));
+    --color-initiative-surface: hsl(var(--initiative-surface));
+    --color-initiative-highlight: hsl(var(--initiative-highlight));
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+body,
+html {
+    scroll-behavior: smooth;
+}
